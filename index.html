@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Information Technology (GIT) A/L Past Paper - Interactive Test (New Set)</title>
+    <style>
+        /* Base Styling & New Theme: Modern Blue (#1E88E5) and Lime Green (#8BC34A) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f9ff, #f0f8f0); /* Light Blue/Green Background */
+            color: #2c3e50;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 25px auto;
+            background-color: #fff;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+        }
+
+        /* Header and Info */
+        h1 {
+            color: #1E88E5; /* Blue */
+            text-align: center;
+            border-bottom: 4px solid #8BC34A; /* Lime Green */
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+        }
+        .info-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #e3f2fd; /* Lighter Blue background */
+            border-radius: 8px;
+            border-left: 5px solid #4CAF50; /* Medium Green */
+        }
+        .info-bar input, .info-bar button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        /* Section Headings - Unified Blue Theme */
+        #paper1-heading, #paper2-heading {
+            color: white;
+            background-color: #1E88E5; /* Blue */
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Reduced font size for all questions */
+        .question h3, .theory-question h2 {
+            color: #2c3e50;
+            font-size: 1em; 
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        /* Paper I (MCQ) Styling - All questions have a light green background */
+        .question {
+            margin-bottom: 18px;
+            padding: 15px;
+            border: 1px solid #c8e6c9; 
+            border-left: 4px solid #8BC34A; /* Lime Green Marker */
+            border-radius: 8px;
+            background-color: #f9fff5; /* Very Light Green for all MCQs */
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        /* Highlight Q1's background slightly */
+        #q1 {
+            background-color: #f1ffe9 !important; 
+        }
+        .question:hover, .theory-question:hover {
+            box-shadow: 0 0 15px rgba(30, 136, 229, 0.5); /* Blue Glow Effect */
+            transform: translateY(-2px);
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.1s;
+        }
+        
+        /* Paper II (Theory) Styling - Unified Green Theme */
+        .theory-question {
+            margin-bottom: 35px;
+            padding: 20px;
+            border: 1px solid #c8e6c9; 
+            border-left: 6px solid #4CAF50; /* Medium Green Marker */
+            border-radius: 8px;
+            background-color: #fafff8; 
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .theory-question h3 {
+            color: #1E88E5; /* Blue for sub-headings */
+            font-size: 0.95em;
+        }
+        
+        /* Larger Textarea */
+        textarea {
+            width: 100%;
+            min-height: 150px; /* Increased height */
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1.0em;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        /* T1 Example Styling */
+        #T1 {
+            background-color: #E8F5E9; /* Lightest Green for example */
+            border-left: 6px solid #689F38; /* Darker Green marker */
+            box-shadow: 0 0 10px rgba(139, 195, 74, 0.3);
+        }
+        #T1_1 textarea {
+            background-color: #f1fff1;
+            border: 1px dashed #689F38;
+            font-weight: bold;
+            color: #1E88E5; /* Blue text */
+        }
+
+        /* Feedback styling (Hidden initially by default) */
+        .answer-feedback, .correct-answer-key {
+            margin-top: 10px;
+            padding: 5px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: none; 
+        }
+        .answer-feedback {
+            color: #1E88E5; /* Blue for submission feedback */
+            font-size: 1.1em;
+        }
+        .correct-answer-key {
+            color: #FF7043; /* Orange/Red for answer key */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="main-title">General Information Technology (GIT) A/L Past Paper - Interactive Test (New Questions)</h1>
+
+    <div class="info-bar">
+        <div id="date-time-display"></div>
+        <div>
+            <label for="student-name" id="name-label">Student's Name / Index Number:</label>
+            <input type="text" id="student-name" name="student-name" placeholder="Enter your name/index here">
+        </div>
+        <button type="button" id="language-toggle" onclick="toggleLanguage()">සිංහල / English</button>
+    </div>
+
+    <form id="git-exam-form">
+
+        <h2 id="paper1-heading">General Information Technology I (MCQs)</h2>
+        <p id="paper1-instructions" style="font-style: italic; text-align: center;">Instructions: Answer all questions. Select the correct or most appropriate alternative.</p>
+        <div id="mcq-container">
+            </div>
+        
+        <div id="results"></div>
+
+        <button type="button" id="review-key-btn" style="display: none;" onclick="toggleAnswerKey()">Review Answer Key</button>
+
+        <h2 id="paper2-heading">General Information Technology II (Theory)</h2>
+        <p id="paper2-instructions" style="font-style: italic; text-align: center;">Instructions: Answer four questions only. Use the space provided to type your detailed answers. Note: Theory answers are subjective and should be reviewed by a teacher. **The first sub-question of Question 1 is done for you as an example.**</p>
+        <div id="theory-container">
+            </div>
+
+        <div class="control-buttons">
+            <button type="button" id="submit-btn" onclick="submitAndDownload()">Submit & Download Answers</button>
+            <button type="button" id="reset-btn" onclick="resetForm()">Reset All Answers</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const LANG = { EN: 'en', SI: 'si' };
+    let currentLang = LANG.EN;
+
+    // Helper function to escape HTML characters in options, fixing the blue/underline issue.
+    function escapeHtml(unsafe) {
+        return unsafe
+             .replace(/&/g, "&amp;")
+             .replace(/</g, "&lt;")
+             .replace(/>/g, "&gt;")
+             .replace(/"/g, "&quot;")
+             .replace(/'/g, "&#039;");
+    }
+
+    // --- Static Data (MCQ Answers and Theory Content) ---
+    const correctAnswers = {
+        q1: 'd', q2: 'a', q3: 'b', q4: 'a', q5: 'c', q6: 'd', q7: 'b', q8: 'a', q9: 'c', q10: 'd', 
+        q11: 'b', q12: 'a', q13: 'c', q14: 'a', q15: 'b', q16: 'c', q17: 'd', q18: 'a', q19: 'b', q20: 'c',
+        q21: 'a', q22: 'd', q23: 'c', q24: 'a', q25: 'b', q26: 'd', q27: 'c', q28: 'a', q29: 'b', q30: 'c', 
+        q31: 'a', q32: 'b', q33: 'd', q34: 'a', q35: 'c', q36: 'b', q37: 'd', q38: 'c', q39: 'b', q40: 'a' 
+    };
+    
+    // T1 Example Answer Data (Networking: Client/Server Model)
+    const t1Example = {
+        [LANG.EN]: [
+            'A client is a piece of hardware or software that accesses a service made available by a server. E.g., a web browser on a laptop requesting a web page.',
+            '', // T1(ii) blank
+            '', // T1(iii) blank
+            '', // T1(iv) blank
+        ],
+        [LANG.SI]: [
+            'සේවාදායකයක් (Server) මගින් සපයන සේවාවක් වෙත ප්‍රවේශ වන දෘඪාංග හෝ මෘදුකාංග කොටසක් සේවාදායකයා (Client) ලෙස හැඳින්වේ. උදා: වෙබ් පිටුවක් ඉල්ලා සිටින ලැප්ටොප් පරිගණකයක වෙබ් බ්‍රවුසරය.',
+            '', // T1(ii) blank
+            '', // T1(iii) blank
+            '', // T1(iv) blank
+        ]
+    };
+
+    const content = {
+        [LANG.EN]: {
+            title: 'General Information Technology (GIT) A/L Past Paper - Interactive Test (New Questions)',
+            nameLabel: "Student's Name / Index Number:",
+            paper1Heading: 'General Information Technology I (MCQs)',
+            paper1Instructions: 'Instructions: Answer all questions. Select the correct or most appropriate alternative.',
+            paper2Heading: 'General Information Technology II (Theory)',
+            paper2Instructions: 'Instructions: Answer four questions only. Use the space provided to type your detailed answers. Note: Theory answers are subjective and should be reviewed by a teacher. **The first sub-question of Question 1 is done for you as an example.**',
+            submitBtn: 'Submit & Download Answers',
+            resetBtn: 'Reset All Answers',
+            reviewBtn: 'Review Answer Key',
+            mcqResults: 'Your MCQ score will appear here after submission.',
+            mcqCorrect: '✅ Correct!',
+            mcqIncorrect: '❌ Incorrect. The correct answer is:',
+            mcqUnanswered: '⚠️ Unanswered. The correct answer is:',
+            questions: [
+                {id: 'q1', text: '1. Which of the following is considered the volatile memory of a computer?', options: ['(1) Hard Disk Drive (HDD)', '(2) Read Only Memory (ROM)', '(3) Solid State Drive (SSD)', '(4) Random Access Memory (RAM)']},
+                {id: 'q2', text: '2. What is the smallest addressable unit of data storage in a computer?', options: ['(1) Bit', '(2) Byte', '(3) Nibble', '(4) Word']},
+                {id: 'q3', text: '3. Which type of software is Microsoft Word?', options: ['(1) System Software', '(2) Application Software', '(3) Utility Software', '(4) Compiler']},
+                {id: 'q4', text: '4. The process of converting source code into machine code is known as:', options: ['(1) Compiling', '(2) Interpreting', '(3) Debugging', '(4) Executing']},
+                {id: 'q5', text: '5. Which protocol is primarily used for transferring web pages from a server to a browser?', options: ['(1) FTP', '(2) SMTP', '(3) HTTP', '(4) POP3']},
+                {id: 'q6', text: '6. What does the term "4G" primarily refer to in mobile technology?', options: ['(1) Fourth Generation CPU', '(2) 4 Gigabytes of RAM', '(3) A type of server', '(4) Fourth Generation Cellular Network Technology']},
+                {id: 'q7', text: '7. What is a \'primary key\' in a relational database?', options: ['(1) A field that links tables together', '(2) A field that uniquely identifies each record', '(3) A field used for indexing', '(4) A password for the database']},
+                {id: 'q8', text: '8. Which Boolean logic gate outputs TRUE only when all its inputs are TRUE?', options: ['(1) AND gate', '(2) OR gate', '(3) NOT gate', '(4) XOR gate']},
+                {id: 'q9', text: '9. Which CSS property is used to change the background color of an HTML element?', options: ['(1) color', '(2) font-style', '(3) background-color', '(4) text-align']},
+                {id: 'q10', text: '10. What is the process of eliminating redundant data in a database called?', options: ['(1) Querying', '(2) Indexing', '(3) Structuring', '(4) Normalization']},
+                {id: 'q11', text: '11. Which input device is most commonly used for playing video games and simulations?', options: ['(1) Trackpad', '(2) Joystick', '(3) Scanner', '(4) Stylus']},
+                {id: 'q12', text: '12. What is the decimal equivalent of the binary number 10101?', options: ['(1) 21', '(2) 17', '(3) 25', '(4) 33']},
+                {id: 'q13', text: '13. Which file format is generally preferred for photographs due to its use of lossy compression?', options: ['(1) GIF', '(2) PNG', '(3) JPEG', '(4) TIFF']},
+                {id: 'q14', text: '14. What is the main purpose of a router in a computer network?', options: ['(1) To forward data packets between different computer networks', '(2) To amplify the network signal within a single network', '(3) To connect a computer to a power source', '(4) To secure the network from viruses']},
+                {id: 'q15', text: '15. Which of the following is a key feature of a spreadsheet application?', options: ['(1) Video Editing', '(2) Formula and Function Calculation', '(3) Creating a database', '(4) Designing 3D Models']},
+                {id: 'q16', text: '16. If cell A1 contains 5 and cell B1 contains 10, what is the result of the formula `=A1*2 + B1/5`?', options: ['(1) 12', '(2) 15', '(3) 12', '(4) 25']},
+                {id: 'q17', text: '17. What is the hexadecimal representation of the decimal number 255?', options: ['(1) FF0', '(2) FE', '(3) 100', '(4) FF']},
+                {id: 'q18', text: '18. In web design, which term refers to the adaptability of a website\'s layout to different screen sizes?', options: ['(1) Responsive Design', '(2) Static Design', '(3) Wireframing', '(4) Prototyping']},
+                {id: 'q19', text: '19. Which of the following describes a \'worm\' in the context of computer security?', options: ['(1) A program that disguises itself as useful software', '(2) Malware that replicates itself to spread to other computers', '(3) A program that captures keyboard strokes', '(4) A hardware failure caused by overheating']},
+                {id: 'q20', text: '20. What is a \'Foreign Key\' used for in a database?', options: ['(1) To ensure data consistency within a single table', '(2) To uniquely identify a record', '(3) To establish a link between two tables', '(4) To sort the data records']},
+                {id: 'q21', text: '21. Which HTML tag is correctly used to create a hyperlink?', options: ['(1) <a href="...">', '(2) <link url="...">', '(3) <hyperlink>', '(4) <hlink>']},
+                {id: 'q22', text: '22. What is the correct term for a single dot or square on a display screen?', options: ['(1) Bit', '(2) Byte', '(3) Frame', '(4) Pixel']},
+                {id: 'q23', text: '23. In the expression X.(Y + Z\')', options: ['(1) X=1, Y=0, Z=0', '(2) X=0, Y=1, Z=1', '(3) X=1, Y=0, Z=1', '(4) X=0, Y=0, Z=1']},
+                {id: 'q24', text: '24. What is the main function of an uninterruptible power supply (UPS)?', options: ['(1) Provides backup power during outages', '(2) Manages network traffic', '(3) Protects against viruses', '(4) Stores large amounts of data']},
+                {id: 'q25', text: '25. What is the term for unsolicited commercial email?', options: ['(1) Phishing', '(2) Spam', '(3) Firewall', '(4) Malware']},
+                {id: 'q26', text: '26. Which of the following devices is NOT typically a peripheral device?', options: ['(1) Printer', '(2) Monitor', '(3) Keyboard', '(4) Central Processing Unit (CPU)']},
+                {id: 'q27', text: '27. Which compression method results in loss of some data to achieve smaller file sizes?', options: ['(1) Run-Length Encoding', '(2) Huffman Coding', '(3) Lossy Compression', '(4) Lossless Compression']},
+                {id: 'q28', text: "28. In Microsoft Word, what feature is used to automatically generate a list of the document's sections and their page numbers?", options: ['(1) Table of Contents', '(2) Indexing', '(3) Mail Merge', '(4) Footnotes']},
+                {id: 'q29', text: '29. A Denial-of-Service (DoS) attack primarily aims to:', options: ['(1) Steal user credentials', '(2) Make a machine or network resource unavailable to its intended users', '(3) Encrypt user files for ransom', '(4) Install unwanted software']},
+                {id: 'q30', text: '30. Which number system uses the digits 0-9 and A-F?', options: ['(1) Binary', '(2) Decimal', '(3) Hexadecimal', '(4) Octal']},
+                {id: 'q31', text: '31. What is the highest value in 4 bits (unsigned integer)?', options: ['(1) 15', '(2) 16', '(3) 8', '(4) 31']},
+                {id: 'q32', text: '32. Which of the following is an example of an external CSS style?', options: ['(1) <style> tag in HTML', '(2) <link> tag to a .css file', '(3) style="..." attribute in an HTML element', '(4) Using the @css rule in JavaScript']},
+                {id: 'q33', text: '33. What is the purpose of the COUNTIF function in a spreadsheet?', options: ['(1) To count the total number of cells', '(2) To count cells that are not empty', '(3) To count cells that have a value greater than zero', '(4) To count cells within a range that meet a given criteria']},
+                {id: 'q34', text: '34. Which of the following best describes the CPU Cache?', options: ['(1) Small, fast memory close to the CPU for frequently accessed data', '(2) Secondary storage for long-term data backup', '(3) The memory used by the operating system', '(4) A permanent storage for system instructions']},
+                {id: 'q35', text: '35. Which organization is responsible for specifying HTML and CSS standards?', options: ['(1) IEEE', '(2) ISO', '(3) W3C', '(4) IETF']},
+                {id: 'q36', text: '36. What is the process of defining relationships between tables in a database?', options: ['(1) Normalization', '(2) Referencing', '(3) Querying', '(4) Linking']},
+                {id: 'q37', text: '37. Which of these is a typical application layer protocol in the TCP/IP model?', options: ['(1) TCP', '(2) IP', '(3) ARP', '(4) DNS']},
+                {id: 'q38', text: '38. Which of the following is NOT a benefit of using an operating system?', options: ['(1) Resource Management', '(2) User Interface', '(3) Increases the speed of the CPU', '(4) Security Management']},
+                {id: 'q39', text: '39. In a spreadsheet, which cell reference remains unchanged when copied to other cells?', options: ['(1) Relative Reference (e.g., A1)', '(2) Absolute Reference (e.g., $A$1)', '(3) Mixed Reference (e.g., $A1)', '(4) Named Range']},
+                {id: 'q40', text: '40. What is the purpose of the <head> tag in an HTML document?', options: ['(1) To contain metadata about the HTML document', '(2) To display the main content of the document', '(3) To define a header for a section', '(4) To include scripts and styles visible on the page']}
+            ],
+            theory: [
+                {id: 'T1', text: '1. Networking Components: (a) Explain the function of a Client, Server, and Transmission Media in a computer network. (b) Suggest the most suitable medium for connecting two buildings 500m apart (Fiber Optic vs. UTP) and justify your choice.', sub: ['(i) Define Client (පළමු උප-ප්‍රශ්නයෙහි පිළිතුර උදාහරණයක් ලෙස සපයා ඇත.)', '(ii) Define Server', '(iii) Define Transmission Media', '(iv) Suitable medium for 500m link and justification']},
+                {id: 'T2', text: '2. Logic Gates and Boolean Algebra: The output (Y) of a system is given by the Boolean expression: Y = (A + B) . C\'. (a) Draw the logic circuit for this expression. (b) Derive the Truth Table for the expression.', sub: ['(a) Logic Circuit Diagram', '(b) Truth Table']},
+                {id: 'T3', text: '3. Web Design and CSS: (a) Differentiate between Internal, External, and Inline CSS. (b) Explain the four components of the CSS Box Model.', sub: ['(a) Differences between Internal, External, and Inline CSS', '(b) The four components of the CSS Box Model']},
+                {id: 'T4', text: '4. Advanced Word Processing: A researcher is writing a 100-page dissertation. (a) Explain the steps to automatically generate a Table of Contents (TOC). (b) Explain the features used for cross-referencing sources (Citations) and creating an Index.', sub: ['(a) Steps to create a Table of Contents (TOC)', '(b) Features for Citations and Index creation']},
+                {id: 'T5', text: '5. Database Normalization: (a) What is data redundancy and why is it problematic? (b) Using a simple example (e.g., a student table with repeated subject data), explain the process of normalizing a table from 1NF to 3NF.', sub: ['(a) Data redundancy and its issues', '(b) Normalization process from 1NF to 3NF (with an example)']},
+                {id: 'T6', text: '6. Digital Image Representation: A digital image has a resolution of 1024 x 768 pixels and a color depth of 24 bits. (a) Define "Resolution" and "Color Depth". (b) Calculate the uncompressed file size of this image in Megabytes (MB).', sub: ['(a) Definitions of Resolution and Color Depth', '(b) Calculation of the uncompressed file size in MB']},
+                {id: 'T7', text: '7. IT Security and E-Commerce: (a) Differentiate between a Phishing attack and a Distributed Denial-of-Service (DDoS) attack. (b) Explain the role of SSL/TLS in securing an e-commerce website.', sub: ['(a) Differences between Phishing and DDoS', '(b) Role of SSL/TLS in e-commerce security']}
+            ]
+        },
+        [LANG.SI]: {
+            title: 'සාමාන්‍ය තොරතුරු තාක්ෂණ (GIT) A/L පසුගිය විභාග ප්‍රශ්න පත්‍රය - අන්තර්ක්‍රියාකාරී පරීක්ෂණය (නව ප්‍රශ්න)',
+            nameLabel: "ශිෂ්‍යයාගේ නම / විභාග අංකය:",
+            paper1Heading: 'සාමාන්‍ය තොරතුරු තාක්ෂණය I (MCQ)',
+            paper1Instructions: 'උපදෙස්: සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න. නිවැරදි හෝ වඩාත් සුදුසු විකල්පය තෝරන්න.',
+            paper2Heading: 'සාමාන්‍ය තොරතුරු තාක්ෂණය II (න්‍යාය)',
+            paper2Instructions: 'උපදෙස්: ප්‍රශ්න හතරකට පමණක් පිළිතුරු සපයන්න. ඔබේ සවිස්තරාත්මක පිළිතුරු ටයිප් කිරීමට ලබා දී ඇති ඉඩ භාවිතා කරන්න. සැ.යු.: න්‍යාය පිළිතුරු ගුරුවරයෙකු විසින් සමාලෝචනය කළ යුතුය. **1 වන ප්‍රශ්නයේ පළමු උප-ප්‍රශ්නය උදාහරණයක් ලෙස ඔබ වෙනුවෙන් සම්පූර්ණ කර ඇත.**',
+            submitBtn: 'පිළිතුරු ඉදිරිපත් කර බාගත කරන්න',
+            resetBtn: 'සියලුම පිළිතුරු නැවත සකසන්න',
+            reviewBtn: 'පිළිතුරු යතුර බලන්න',
+            mcqResults: 'ඔබගේ MCQ ලකුණු ඉදිරිපත් කිරීමෙන් පසු මෙහි දිස් වනු ඇත.',
+            mcqCorrect: '✅ නිවැරදියි!',
+            mcqIncorrect: '❌ වැරදියි. නිවැරදි පිළිතුර:',
+            mcqUnanswered: '⚠️ පිළිතුරු නොදී ඇත. නිවැරදි පිළිතුර:',
+            questions: [
+                {id: 'q1', text: '1. පහත සඳහන් දේ අතරින් පරිගණකයක **නශ්‍ය මතකය** (Volatile memory) ලෙස සලකනු ලබන්නේ කුමක්ද?', options: ['(1) දෘඪ තැටි ධාවකය (HDD)', '(2) කියවීමට පමණක් ඇති මතකය (ROM)', '(3) ඝන තත්ත්වයේ ධාවකය (SSD)', '(4) සසම්භාවී ප්‍රවේශ මතකය (RAM)']},
+                {id: 'q2', text: '2. පරිගණකයක දත්ත ගබඩා කිරීමේදී ලිපිනය කළ හැකි කුඩාම ඒකකය කුමක්ද?', options: ['(1) බිට් (Bit)', '(2) බයිට් (Byte)', '(3) නිබල් (Nibble)', '(4) වර්ඩ් (Word)']},
+                {id: 'q3', text: '3. Microsoft Word යනු කුමන වර්ගයේ මෘදුකාංගයක්ද?', options: ['(1) පද්ධති මෘදුකාංග (System Software)', '(2) යෙදුම් මෘදුකාංග (Application Software)', '(3) උපයෝගිතා මෘදුකාංග (Utility Software)', '(4) සම්පාදක (Compiler)']},
+                {id: 'q4', text: '4. මූලාශ්‍ර කේතය (source code) යන්ත්‍ර කේතය (machine code) බවට පරිවර්තනය කිරීමේ ක්‍රියාවලිය හඳුන්වන්නේ කුමක් ලෙසද?', options: ['(1) සම්පාදනය (Compiling)', '(2) අර්ථකථනය (Interpreting)', '(3) දෝෂ නිවැරදි කිරීම (Debugging)', '(4) ක්‍රියාත්මක කිරීම (Executing)']},
+                {id: 'q5', text: '5. සේවාදායකයකින් (server) බ්‍රවුසරයකට වෙබ් පිටු මාරු කිරීම සඳහා ප්‍රධාන වශයෙන් භාවිතා කරන ප්‍රොටෝකෝලය කුමක්ද?', options: ['(1) FTP', '(2) SMTP', '(3) HTTP', '(4) POP3']},
+                {id: 'q6', text: '6. ජංගම තාක්‍ෂණයේදී "4G" යන්නෙන් ප්‍රධාන වශයෙන් අදහස් කරන්නේ කුමක්ද?', options: ['(1) හතරවන පරම්පරාවේ CPU', '(2) 4 GB RAM', '(3) සේවාදායක වර්ගයක්', '(4) හතරවන පරම්පරාවේ සෛලීය ජාල තාක්ෂණය (Fourth Generation Cellular Network Technology)']},
+                {id: 'q7', text: '7. සම්බන්ධතා දත්ත සමුදායක (relational database) \'ප්‍රාථමික යතුරක්\' (primary key) යනු කුමක්ද?', options: ['(1) වගු එකට සම්බන්ධ කරන ක්ෂේත්‍රයක්', '(2) එක් එක් වාර්තාව අනන්‍යව හඳුනා ගන්නා ක්ෂේත්‍රයක්', '(3) සුචිගත කිරීම සඳහා භාවිතා කරන ක්ෂේත්‍රයක්', '(4) දත්ත සමුදාය සඳහා මුරපදයක්']},
+                {id: 'q8', text: '8. එහි ඇති සියලුම ආදානයන් TRUE වූ විට පමණක් TRUE ප්‍රතිදානය කරන බූලීය තර්ක ද්වාරය කුමක්ද?', options: ['(1) AND ද්වාරය', '(2) OR ද්වාරය', '(3) NOT ද්වාරය', '(4) XOR ද්වාරය']},
+                {id: 'q9', text: '9. HTML මූලද්‍රව්‍යයක පසුබිම් වර්ණය වෙනස් කිරීමට භාවිතා කරන CSS ගුණාංගය (property) කුමක්ද?', options: ['(1) color', '(2) font-style', '(3) background-color', '(4) text-align']},
+                {id: 'q10', text: '10. දත්ත සමුදායක අතිරික්ත දත්ත (redundant data) ඉවත් කිරීමේ ක්‍රියාවලිය හඳුන්වන්නේ කුමක් ලෙසද?', options: ['(1) විමසීම (Querying)', '(2) සුචිගත කිරීම (Indexing)', '(3) ව්‍යුහගත කිරීම (Structuring)', '(4) සාමාන්‍යකරණය (Normalization)']},
+                {id: 'q11', text: '11. වීඩියෝ ක්‍රීඩා සහ අනුරූපණ (simulations) සඳහා බහුලව භාවිතා වන ආදාන උපාංගය කුමක්ද?', options: ['(1) ට්‍රැක්පෑඩ් (Trackpad)', '(2) ජෝයිස්ටික් (Joystick)', '(3) ස්කෑනර් (Scanner)', '(4) ස්ටයිලස් (Stylus)']},
+                {id: 'q12', text: '12. ද්විමය සංඛ්‍යා 10101 හි දශමයට (decimal) සමාන අගය කුමක්ද?', options: ['(1) 21', '(2) 17', '(3) 25', '(4) 33']},
+                {id: 'q13', text: '13. දත්ත අහිමි වන සම්පීඩනය (lossy compression) භාවිතා කිරීම නිසා ඡායාරූප සඳහා සාමාන්‍යයෙන් වඩාත් සුදුසු ගොනු ආකෘතිය කුමක්ද?', options: ['(1) GIF', '(2) PNG', '(3) JPEG', '(4) TIFF']},
+                {id: 'q14', text: '14. පරිගණක ජාලයක රවුටරයක (router) ප්‍රධාන කාර්යය කුමක්ද?', options: ['(1) විවිධ පරිගණක ජාල අතර දත්ත පැකට් යොමු කිරීම', '(2) තනි ජාලයක් තුළ ජාල සංඥා විශාලනය කිරීම', '(3) පරිගණකයක් බලශක්ති ප්‍රභවයකට සම්බන්ධ කිරීම', '(4) වෛරස් වලින් ජාලය ආරක්ෂා කිරීම']},
+                {id: 'q15', text: '15. පහත සඳහන් දේ අතරින් පැතුරුම්පත් යෙදුමක ප්‍රධාන ලක්ෂණයක් වන්නේ කුමක්ද?', options: ['(1) වීඩියෝ සංස්කරණය', '(2) සූත්‍ර සහ ශ්‍රිත ගණනය කිරීම', '(3) දත්ත සමුදායක් නිර්මාණය කිරීම', '(4) ත්‍රිමාණ ආකෘති නිර්මාණය කිරීම']},
+                {id: 'q16', text: '16. A1 කෝෂයේ 5 අඩංගු නම් සහ B1 කෝෂයේ 10 අඩංගු නම්, `=A1*2 + B1/5` සූත්‍රයේ ප්‍රතිඵලය කුමක්ද?', options: ['(1) 12', '(2) 15', '(3) 12', '(4) 25']},
+                {id: 'q17', text: '17. දශම සංඛ්‍යා 255 හි ෂඩ් දශම (hexadecimal) නිරූපණය කුමක්ද?', options: ['(1) FF0', '(2) FE', '(3) 100', '(4) FF']},
+                {id: 'q18', text: '18. වෙබ් නිර්මාණයේදී, වෙබ් අඩවියක සැකැස්ම විවිධ තිර ප්‍රමාණයන්ට අනුවර්තනය වීමේ හැකියාව හඳුන්වන්නේ කුමන පදය ලෙසද?', options: ['(1) ප්‍රතිචාරාත්මක සැලසුම් (Responsive Design)', '(2) ස්ථිතික සැලසුම් (Static Design)', '(3) වයර්ෆ්‍රේමිං (Wireframing)', '(4) මූලාකෘතිකරණය (Prototyping)']},
+                {id: 'q19', text: '19. පරිගණක ආරක්ෂාව සම්බන්ධයෙන් \'වෝම්\' (worm) යන්නෙන් විස්තර කරන්නේ කුමක්ද?', options: ['(1) ප්‍රයෝජනවත් මෘදුකාංගයක් ලෙස වෙස්වලාගත් වැඩසටහනක්', '(2) වෙනත් පරිගණක වෙත ව්‍යාප්ත වීමට ස්වයං-පිටපත් වන අනිෂ්ට මෘදුකාංගයක්', '(3) යතුරුපුවරු පහර ග්‍රහණය කරන වැඩසටහනක්', '(4) අධික උනුසුම් වීම නිසා ඇතිවන දෘඪාංග දෝෂයක්']},
+                {id: 'q20', text: '20. දත්ත සමුදායක \'**ආගන්තුක යතුරක්**\' (Foreign Key) භාවිතා කරන්නේ කුමක් සඳහාද?', options: ['(1) තනි වගුවක් තුළ දත්ත ස්ථාවරත්වය සහතික කිරීමට', '(2) වාර්තාවක් අනන්‍යව හඳුනා ගැනීමට', '(3) වගු දෙකක් අතර සම්බන්ධයක් ඇති කිරීමට', '(4) දත්ත වාර්තා වර්ග කිරීමට']},
+                {id: 'q21', text: '21. අධි සබැඳියක් (hyperlink) සෑදීමට නිවැරදිව භාවිතා කරන HTML ටැගය කුමක්ද?', options: ['(1) <a href="...">', '(2) <link url="...">', '(3) <hyperlink>', '(4) <hlink>']},
+                {id: 'q22', text: '22. සංදර්ශක තිරයක ඇති තනි තිතක් හෝ කොටු පැහැයක් සඳහා නිවැරදි යෙදුම කුමක්ද?', options: ['(1) බිට්', '(2) බයිට්', '(3) රාමුව (Frame)', '(4) පික්සල් (Pixel)']},
+                {id: 'q23', text: '23. X.(Y + Z\') ප්‍රකාශනයේ ප්‍රතිඵලය 1 ලබා දෙන අගයන් වන්නේ:', options: ['(1) X=1, Y=0, Z=0', '(2) X=0, Y=1, Z=1', '(3) X=1, Y=0, Z=1', '(4) X=0, Y=0, Z=1']},
+                {id: 'q24', text: '24. බාධාවකින් තොර බල සැපයුමක (UPS) ප්‍රධාන කාර්යය කුමක්ද?', options: ['(1) විදුලිය ඇනහිටීම් වලදී උපස්ථ බලය සැපයීම', '(2) ජාල ගමනාගමනය කළමනාකරණය කිරීම', '(3) වෛරස් වලින් ආරක්ෂා කිරීම', '(4) විශාල දත්ත ප්‍රමාණයක් ගබඩා කිරීම']},
+                {id: 'q25', text: '25. ඉල්ලා නොසිටින ලද වාණිජ විද්‍යුත් තැපෑල සඳහා වන පදය කුමක්ද?', options: ['(1) ෆිෂිං (Phishing)', '(2) ස්පෑම් (Spam)', '(3) ෆයර්වෝල් (Firewall)', '(4) අනිෂ්ට මෘදුකාංග (Malware)']},
+                {id: 'q26', text: '26. පහත සඳහන් උපාංග අතරින් සාමාන්‍යයෙන් පර්යන්ත උපාංගයක් (peripheral device) නොවන උපාංගය කුමක්ද?', options: ['(1) මුද්‍රණ යන්ත්‍රය (Printer)', '(2) මොනිටරය (Monitor)', '(3) යතුරු පුවරුව (Keyboard)', '(4) මධ්‍යම සැකසුම් ඒකකය (CPU)']},
+                {id: 'q27', text: '27. කුඩා ගොනු ප්‍රමාණයන් ලබා ගැනීම සඳහා යම් දත්ත ප්‍රමාණයක් අහිමි වන සම්පීඩන ක්‍රමය කුමක්ද?', options: ['(1) රන්-දිග කේතනය (Run-Length Encoding)', '(2) හෆ්මන් කේතනය (Huffman Coding)', '(3) දත්ත අහිමි වන සම්පීඩනය (Lossy Compression)', '(4) දත්ත අහිමි නොවන සම්පීඩනය (Lossless Compression)']},
+                {id: 'q28', text: "28. Microsoft Word හි, ලේඛනයේ කොටස් සහ ඒවායේ පිටු අංක ලැයිස්තුවක් ස්වයංක්‍රීයව ජනනය කිරීමට භාවිතා කරන විශේෂාංගය කුමක්ද?", options: ['(1) අන්තර්ගත වගුව (Table of Contents)', '(2) සුචිගත කිරීම (Indexing)', '(3) ලිපි ඒකාබද්ධ කිරීම (Mail Merge)', '(4) පාද සටහන් (Footnotes)']},
+                {id: 'q29', text: '29. සේවා ප්‍රතික්ෂේප කිරීමේ (DoS) ප්‍රහාරයක ප්‍රධාන අරමුණ වන්නේ:', options: ['(1) පරිශීලක අක්තපත්‍ර සොරකම් කිරීම', '(2) යන්ත්‍රයක් හෝ ජාල සම්පතක් එහි අදහස් කරන පරිශීලකයින්ට ලබා ගත නොහැකි කිරීම', '(3) කප්පම් ගැනීම සඳහා පරිශීලක ගොනු සංකේතනය කිරීම', '(4) අනවශ්‍ය මෘදුකාංග ස්ථාපනය කිරීම']},
+                {id: 'q30', text: '30. 0-9 සහ A-F ඉලක්කම් භාවිතා කරන සංඛ්‍යා පද්ධතිය කුමක්ද?', options: ['(1) ද්විමය (Binary)', '(2) දශම (Decimal)', '(3) ෂඩ් දශම (Hexadecimal)', '(4) අෂ්ටමය (Octal)']},
+                {id: 'q31', text: '31. බිටු 4කින් (සංඥා රහිත පූර්ණ සංඛ්‍යා) නිරූපණය කළ හැකි ඉහළම අගය කුමක්ද?', options: ['(1) 15', '(2) 16', '(3) 8', '(4) 31']},
+                {id: 'q32', text: '32. පහත සඳහන් දේ අතරින් බාහිර CSS විලාසයකට (external CSS style) උදාහරණයක් වන්නේ කුමක්ද?', options: ['(1) HTML හි ඇති <style> ටැගය', '(2) .css ගොනුවකට <link> ටැගය', '(3) HTML මූලද්‍රව්‍යයක style="..." ගුණාංගය', '(4) JavaScript හි @css රීතිය භාවිතා කිරීම']},
+                {id: 'q33', text: '33. පැතුරුම්පතක COUNTIF ශ්‍රිතයේ අරමුණ කුමක්ද?', options: ['(1) මුළු කෝෂ ගණන ගණනය කිරීම', '(2) හිස් නොවන කෝෂ ගණනය කිරීම', '(3) ශුන්‍යයට වඩා වැඩි අගයක් ඇති කෝෂ ගණනය කිරීම', '(4) ලබා දී ඇති නිර්ණායක සපුරාලන පරාසයක් තුළ ඇති කෝෂ ගණන ගණනය කිරීම']},
+                {id: 'q34', text: '34. CPU කෑෂ් (Cache) වඩාත් හොඳින් විස්තර කරන්නේ පහත සඳහන් කුමන ප්‍රකාශයද?', options: ['(1) නිතර ප්‍රවේශ වන දත්ත සඳහා CPU ආසන්නයේ ඇති කුඩා, වේගවත් මතකය', '(2) දිගු කාලීන දත්ත උපස්ථය සඳහා වන ද්විතීයික ගබඩාව', '(3) මෙහෙයුම් පද්ධතිය විසින් භාවිතා කරන මතකය', '(4) පද්ධති උපදෙස් සඳහා ස්ථිර ගබඩාවක්']},
+                {id: 'q35', text: '35. HTML සහ CSS ප්‍රමිති නියම කිරීම සඳහා වගකිව යුතු සංවිධානය කුමක්ද?', options: ['(1) IEEE', '(2) ISO', '(3) W3C', '(4) IETF']},
+                {id: 'q36', text: '36. දත්ත සමුදායක වගු අතර සම්බන්ධතා නිර්වචනය කිරීමේ ක්‍රියාවලිය කුමක්ද?', options: ['(1) සාමාන්‍යකරණය', '(2) යොමු කිරීම (Referencing)', '(3) විමසීම (Querying)', '(4) සම්බන්ධ කිරීම (Linking)']},
+                {id: 'q37', text: '37. TCP/IP ආකෘතියේ ඇති සාමාන්‍ය යෙදුම් ස්ථරයේ (application layer) ප්‍රොටෝකෝලයක් කුමක්ද?', options: ['(1) TCP', '(2) IP', '(3) ARP', '(4) DNS']},
+                {id: 'q38', text: '38. මෙහෙයුම් පද්ධතියක් භාවිතා කිරීමේ වාසියක් නොවන කරුණ කුමක්ද?', options: ['(1) සම්පත් කළමනාකරණය', '(2) පරිශීලක අතුරු මුහුණත', '(3) CPU වේගය වැඩි කිරීම', '(4) ආරක්ෂක කළමනාකරණය']},
+                {id: 'q39', text: '39. පැතුරුම්පතක, වෙනත් කෝෂ වෙත පිටපත් කිරීමේදී වෙනස් නොවී පවතින කෝෂ විමසුම කුමක්ද?', options: ['(1) සාපේක්ෂ විමසුම (e.g., A1)', '(2) නිරපේක්ෂ විමසුම (e.g., $A$1)', '(3) මිශ්‍ර විමසුම (e.g., $A1)', '(4) නම් කරන ලද පරාසය (Named Range)']},
+                {id: 'q40', text: '40. HTML ලේඛනයක <head> ටැගයේ අරමුණ කුමක්ද?', options: ['(1) HTML ලේඛනය පිළිබඳ පාර-දත්ත (metadata) අඩංගු කිරීමට', '(2) ලේඛනයේ ප්‍රධාන අන්තර්ගතය ප්‍රදර්ශනය කිරීමට', '(3) කොටසක් සඳහා ශීර්ෂයක් නිර්වචනය කිරීමට', '(4) පිටුවේ දෘශ්‍යමාන වන ස්ක්‍රිප්ට් සහ විලාසිතා ඇතුළත් කිරීමට']}
+            ],
+            theory: [
+                {id: 'T1', text: '1. ජාලකරණ සංරචක: (a) පරිගණක ජාලයක සේවාදායකයා (Client), සේවාදායකය (Server), සහ සම්ප්‍රේෂණ මාධ්‍යය (Transmission Media) යන ඒවායේ කාර්යයන් පැහැදිලි කරන්න. (b) මීටර් 500ක් දුරින් ඇති ගොඩනැගිලි දෙකක් සම්බන්ධ කිරීම සඳහා වඩාත් සුදුසු මාධ්‍යය (ෆයිබර් ඔප්ටික් එදිරිව UTP) යෝජනා කර ඔබේ තේරීම සාධාරණීකරණය කරන්න.', sub: ['(i) සේවාදායකයා (Client) යනු කුමක්ද? (The answer is provided as an detailed example.)', '(ii) සේවාදායකය (Server) යනු කුමක්ද?', '(iii) සම්ප්‍රේෂණ මාධ්‍යය (Transmission Media) යනු කුමක්ද?', '(iv) මීටර් 500ක සබැඳිය සඳහා සුදුසු මාධ්‍යය සහ සාධාරණීකරණය']},
+                {id: 'T2', text: '2. තර්ක ද්වාර සහ බූලීය වීජ ගණිතය: පද්ධතියක ප්‍රතිදානය (Y) පහත බූලීය ප්‍රකාශනය මගින් දෙනු ලැබේ: Y = (A + B) . C\'. (a) මෙම ප්‍රකාශනය සඳහා තර්ක පරිපථය අඳින්න. (b) ප්‍රකාශනය සඳහා සත්‍යතා වගුව (Truth Table) ව්‍යුත්පන්න කරන්න.', sub: ['(a) තර්ක පරිපථ සටහන', '(b) සත්‍යතා වගුව']},
+                {id: 'T3', text: '3. වෙබ් නිර්මාණය සහ CSS: (a) අභ්‍යන්තර (Internal), බාහිර (External), සහ පේළිගත (Inline) CSS අතර වෙනස්කම් දක්වන්න. (b) CSS Box Model හි සංරචක හතර පැහැදිලි කරන්න.', sub: ['(a) Internal, External, සහ Inline CSS අතර වෙනස්කම්', '(b) CSS Box Model හි සංරචක හතර']},
+                {id: 'T4', text: '4. උසස් වදන් සැකසුම්: පර්යේෂකයෙකු පිටු 100ක නිබන්ධනයක් ලියයි. (a) අන්තර්ගත වගුවක් (Table of Contents - TOC) ස්වයංක්‍රීයව ජනනය කිරීමේ පියවර පැහැදිලි කරන්න. (b) මූලාශ්‍ර හරස්-යොමු කිරීම (Citations) සහ සුචියක් (Index) නිර්මාණය කිරීම සඳහා භාවිතා කරන විශේෂාංග පැහැදිලි කරන්න.', sub: ['(a) අන්තර්ගත වගුවක් (TOC) සෑදීමේ පියවර', '(b) Citations සහ Index නිර්මාණය කිරීම සඳහා විශේෂාංග']},
+                {id: 'T5', text: '5. දත්ත සමුදා සාමාන්‍යකරණය: (a) දත්ත අතිරික්තතාව (data redundancy) යනු කුමක්ද සහ එය ගැටළුකාරී වන්නේ ඇයි? (b) සරල උදාහරණයක් (උදා: නැවත නැවතත් විෂය දත්ත සහිත ශිෂ්‍ය වගුවක්) භාවිතා කරමින්, වගුවක් 1NF සිට 3NF දක්වා සාමාන්‍යකරණය කිරීමේ ක්‍රියාවලිය පැහැදිලි කරන්න.', sub: ['(a) දත්ත අතිරික්තතාව සහ එහි ගැටළු', '(b) 1NF සිට 3NF දක්වා සාමාන්‍යකරණ ක්‍රියාවලිය (උදාහරණයක් සමඟ)']},
+                {id: 'T6', text: '6. ඩිජිටල් රූප නිරූපණය: ඩිජිටල් රූපයක විභේදනය (resolution) පික්සල් 1024 x 768 ක් වන අතර වර්ණ ගැඹුර (color depth) බිටු 24 කි. (a) "විභේදනය" සහ "වර්ණ ගැඹුර" අර්ථ දක්වන්න. (b) සම්පීඩනය නොකළ මෙම රූපයේ ගොනු ප්‍රමාණය මෙගාබයිට් (MB) වලින් ගණනය කරන්න.', sub: ['(a) විභේදනය සහ වර්ණ ගැඹුර පිළිබඳ අර්ථ දැක්වීම්', '(b) සම්පීඩනය නොකළ ගොනු ප්‍රමාණය MB වලින් ගණනය කිරීම']},
+                {id: 'T7', text: '7. තොරතුරු තාක්ෂණ ආරක්ෂාව සහ විද්‍යුත් වාණිජ්‍යය: (a) ෆිෂිං (Phishing) ප්‍රහාරයක් සහ බෙදා හරින ලද සේවා ප්‍රතික්ෂේප කිරීමේ (DDoS) ප්‍රහාරයක් අතර වෙනස දක්වන්න. (b) විද්‍යුත් වාණිජ්‍ය වෙබ් අඩවියක් සුරක්ෂිත කිරීමේදී SSL/TLS හි කාර්යභාරය පැහැදිලි කරන්න.', sub: ['(a) Phishing සහ DDoS අතර වෙනස්කම්', '(b) විද්‍යුත් වාණිජ්‍ය ආරක්ෂාව සඳහා SSL/TLS හි කාර්යභාරය']}
+            ]
+        }
+    };
+
+    // --- Core Functions (Functions remain the same as the structure is preserved) ---
+
+    function updateDateTime() {
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+        // Check if element exists before updating
+        const dateTimeDisplay = document.getElementById('date-time-display');
+        if (dateTimeDisplay) {
+             dateTimeDisplay.textContent = now.toLocaleDateString(currentLang, options);
+        }
+    }
+
+    function toggleLanguage() {
+        currentLang = currentLang === LANG.EN ? LANG.SI : LANG.EN;
+        renderContent();
+    }
+
+    function toggleAnswerKey() {
+        const keyElements = document.querySelectorAll('.correct-answer-key');
+        const button = document.getElementById('review-key-btn');
+        let isVisible = keyElements.length > 0 && keyElements[0].style.display === 'block';
+
+        keyElements.forEach(el => {
+            el.style.display = isVisible ? 'none' : 'block';
+        });
+
+        button.textContent = isVisible 
+            ? content[currentLang].reviewBtn 
+            : (currentLang === LANG.EN ? 'Hide Answer Key' : 'පිළිතුරු යතුර සඟවන්න');
+        
+        // Hide feedback if key is hidden
+        if (isVisible) {
+            document.querySelectorAll('.answer-feedback').forEach(el => { el.style.display = 'none'; });
+        }
+    }
+
+    function getCorrectOptionText(q) {
+        // q is the current question object, safe to use its options array
+        const correctAnswerKey = correctAnswers[q.id];
+        const correctOptionIndex = correctAnswerKey.charCodeAt(0) - 97;
+        
+        return q.options[correctOptionIndex];
+    }
+
+    function renderMCQs() {
+        const langData = content[currentLang];
+        const container = document.getElementById('mcq-container');
+        if (!container) return; // Exit if container is missing
+
+        container.innerHTML = langData.questions.map(q => {
+            const correctAnswerKey = correctAnswers[q.id];
+            const correctOptionText = getCorrectOptionText(q);
+            
+            const optionsHtml = q.options.map((opt, index) => {
+                const escapedOpt = escapeHtml(opt); // **FIXED: Escape HTML in option text**
+                const value = String.fromCharCode(97 + index); // a, b, c, d
+                return `<label><input type="radio" name="${q.id}" value="${value}"> ${escapedOpt}</label>`;
+            }).join('');
+
+            return `
+                <div class="question" id="${q.id}">
+                    <h3>${q.text}</h3>
+                    <div class="options">${optionsHtml}</div>
+                    <p class="answer-feedback"></p>
+                    <p class="correct-answer-key">${currentLang === LANG.EN ? 'Correct Key: ' : 'නිවැරදි යතුර: '} (${correctAnswerKey.toUpperCase()}) - ${escapeHtml(correctOptionText)}</p>
+                </div>
+            `;
+        }).join('');
+
+        // Re-apply Q1 specific background after re-rendering
+        const q1 = document.getElementById('q1');
+        if (q1) q1.style.backgroundColor = '#f1ffe9';
+    }
+
+    function renderTheory() {
+        const langData = content[currentLang];
+        const container = document.getElementById('theory-container');
+        if (!container) return; // Exit if container is missing
+
+        const langT1Example = t1Example[currentLang];
+
+        container.innerHTML = langData.theory.map(t => {
+            const isExampleQuestion = t.id === 'T1';
+            const exampleClass = isExampleQuestion ? 'theory-example' : '';
+
+            const subQuestionsHtml = t.sub.map((subText, index) => {
+                const subId = t.id + '_' + (index + 1);
+                const isT1_1 = isExampleQuestion && index === 0;
+                
+                let exampleAnswer = '';
+                let isReadOnly = false;
+                
+                if (isT1_1) {
+                    // Pre-fill only T1_1 with the example answer and make it read-only
+                    exampleAnswer = langT1Example[0];
+                    isReadOnly = true; 
+                }
+                
+                const placeholder = currentLang === LANG.EN ? `Type your answer for: ${subText}` : `${subText} සඳහා පිළිතුර ටයිප් කරන්න`;
+
+                // Retain previous user answers if available (for language switching)
+                let savedAnswer = localStorage.getItem(subId) || exampleAnswer;
+                if(isT1_1) savedAnswer = exampleAnswer; // T1_1 is always the fixed example
+
+                return `
+                    <div id="${subId}">
+                        <h3>${subText}</h3>
+                        <textarea name="${subId}" placeholder="${placeholder}" ${isReadOnly ? 'readonly' : ''} oninput="localStorage.setItem('${subId}', this.value)">${savedAnswer}</textarea>
+                    </div>
+                `;
+            }).join('');
+            
+            // Add a note for the example question T1
+            const exampleNote = isExampleQuestion ? `<p style="color: #1E88E5; font-weight: bold; margin-top: -10px;">(${currentLang === LANG.EN ? 'The first sub-question answer is provided as a detailed example and is read-only.' : 'පළමු උප-ප්‍රශ්නයෙහි පිළිතුර උදාහරණයක් ලෙස සපයා ඇත. මෙය සංස්කරණය කළ නොහැක.'})</p>` : '';
+
+            return `
+                <div class="theory-question ${exampleClass}" id="${t.id}">
+                    <h2>${t.text}</h2>
+                    ${isExampleQuestion ? exampleNote : ''}
+                    ${subQuestionsHtml}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderContent() {
+        const langData = content[currentLang];
+
+        // Update UI elements
+        const elements = {
+            'main-title': 'title',
+            'name-label': 'nameLabel',
+            'paper1-heading': 'paper1Heading',
+            'paper1-instructions': 'paper1Instructions',
+            'paper2-heading': 'paper2Heading',
+            'paper2-instructions': 'paper2Instructions',
+            'submit-btn': 'submitBtn',
+            'reset-btn': 'resetBtn',
+            'review-key-btn': 'reviewBtn',
+            'results': 'mcqResults'
+        };
+
+        for (const id in elements) {
+            const el = document.getElementById(id);
+            if (el) {
+                // Use innerHTML for instructions as it contains bold/italic tags
+                el.textContent = langData[elements[id]];
+            }
+        }
+        document.getElementById('paper2-instructions').innerHTML = langData.paper2Instructions; // Special case for innerHTML
+
+        // Update language toggle button text
+        document.getElementById('language-toggle').textContent = currentLang === LANG.EN ? 'සිංහලට මාරු කරන්න' : 'Switch to English';
+
+        // Re-render questions
+        renderMCQs();
+        renderTheory();
+        updateDateTime(); 
+    }
+
+    function resetForm() {
+        if (confirm(currentLang === LANG.EN ? 'Are you sure you want to clear all your answers?' : 'ඔබගේ සියලු පිළිතුරු මකා දැමීමට අවශ්‍ය බව සහතිකද?')) {
+            document.getElementById('git-exam-form').reset();
+            localStorage.clear(); // Clear all saved theory answers
+            
+            // Reset colors and feedback for all MCQs
+            document.querySelectorAll('.answer-feedback').forEach(el => { el.textContent = ''; el.style.display = 'none'; });
+            document.querySelectorAll('.question').forEach(el => { el.style.backgroundColor = '#f9fff5'; }); // Reset to default
+            
+            // Re-render to restore Q1 background color and T1 Theory examples
+            renderMCQs();
+            renderTheory();
+
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('review-key-btn').style.display = 'none';
+            document.querySelectorAll('.correct-answer-key').forEach(el => { el.style.display = 'none'; });
+            document.getElementById('review-key-btn').textContent = content[currentLang].reviewBtn;
+        }
+    }
+
+    function submitAndDownload() {
+        let score = 0;
+        const form = document.getElementById('git-exam-form');
+        const langData = content[currentLang];
+        const studentName = document.getElementById('student-name').value.trim() || (currentLang === LANG.EN ? 'Unnamed Student' : 'නාම රහිත ශිෂ්‍යයා');
+        
+        if (!document.getElementById('student-name').value.trim()) {
+            alert(currentLang === LANG.EN ? "Please enter your Name or Index Number before submitting." : "ඉදිරිපත් කිරීමට පෙර කරුණාකර ඔබගේ නම හෝ විභාග අංකය ඇතුළත් කරන්න.");
+            document.getElementById('student-name').focus();
+            return;
+        }
+
+        const dateTime = new Date().toLocaleString(currentLang, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        
+        let fileContent = `--- GIT A/L Past Paper Answers (New Questions) ---\n`;
+        fileContent += (currentLang === LANG.EN ? `Name/Index: ${studentName}\n` : `නම/විභාග අංකය: ${studentName}\n`);
+        fileContent += (currentLang === LANG.EN ? `Submission Date: ${dateTime}\n` : `ඉදිරිපත් කළ දිනය: ${dateTime}\n`);
+        fileContent += `------------------------------------\n\n`;
+
+        // 1. Process MCQs
+        const totalQuestions = Object.keys(correctAnswers).length;
+        fileContent += `====== ${langData.paper1Heading} (${totalQuestions} Questions) ======\n`;
+
+        langData.questions.forEach(q => {
+            const qNum = q.id;
+            const questionElement = document.getElementById(qNum);
+            const feedbackElement = questionElement.querySelector('.answer-feedback');
+            // The logic to find the checked radio button
+            const selectedInput = form.elements[qNum] ? Array.from(form.elements[qNum]).find(i => i.checked) : null;
+            const selectedValue = selectedInput ? selectedInput.value : '';
+            const correctAnswerKey = correctAnswers[qNum];
+            let isCorrect = selectedValue === correctAnswerKey;
+            
+            const correctOptionText = getCorrectOptionText(q);
+
+            // Update score and feedback
+            if (isCorrect) {
+                score++;
+                feedbackElement.textContent = langData.mcqCorrect;
+                feedbackElement.style.color = '#4CAF50'; /* Green */
+                questionElement.style.backgroundColor = '#e6ffe6'; /* Light Green */
+            } else {
+                if (selectedValue) {
+                    feedbackElement.textContent = `${langData.mcqIncorrect} ${correctOptionText}`;
+                } else {
+                    feedbackElement.textContent = `${langData.mcqUnanswered} ${correctOptionText}`;
+                }
+                feedbackElement.style.color = '#D32F2F'; /* Red */
+                questionElement.style.backgroundColor = '#fdedec'; /* Light Red/Pink */
+            }
+            feedbackElement.style.display = 'block'; // Display feedback after submission
+
+            // Add to file content
+            fileContent += `${q.text}\n`;
+            fileContent += (currentLang === LANG.EN ? `\tYour Answer: ${selectedValue ? selectedInput.closest('label').textContent.trim() : 'N/A'}\n` : `\tඔබගේ පිළිතුර: ${selectedValue ? selectedInput.closest('label').textContent.trim() : 'N/A'}\n`);
+            fileContent += (currentLang === LANG.EN ? `\tCorrect Answer: ${correctOptionText}\n` : `\tනිවැරදි පිළිතුර: ${correctOptionText}\n`);
+            fileContent += (currentLang === LANG.EN ? `\tResult: ${isCorrect ? 'Correct' : 'Incorrect'}\n\n` : `\tප්‍රතිඵලය: ${isCorrect ? 'නිවැරදියි' : 'වැරදියි'}\n\n`);
+        });
+        
+        // Ensure Q1 specific background color is correctly set
+        const q1 = document.getElementById('q1');
+        if (q1) q1.style.backgroundColor = '#f1ffe9';
+
+
+        // Display MCQ results summary
+        const resultsDiv = document.getElementById('results');
+        const scoreText = currentLang === LANG.EN ? `Your MCQ Score: ${score} out of ${totalQuestions}` : `ඔබගේ MCQ ලකුණු: ${score} න් ${totalQuestions} යි`;
+        resultsDiv.innerHTML = `<h2>${scoreText}</h2><p>${currentLang === LANG.EN ? 'Scroll up to review the answers or click the "Review Answer Key" button below.' : 'පිළිතුරු සමාලෝචනය කිරීමට ඉහළට යන්න හෝ "පිළිතුරු යතුර බලන්න" බොත්තම ක්ලික් කරන්න.'}</p>`;
+        resultsDiv.style.display = 'block';
+        document.getElementById('review-key-btn').style.display = 'inline-block';
+        document.getElementById('review-key-btn').textContent = langData.reviewBtn; // Reset button text
+
+
+        // 2. Process Theory Answers
+        fileContent += `\n====== ${langData.paper2Heading} Answers (Answered questions are included) ======\n`;
+        fileContent += `(Note: T1 (i) is a read-only example. All other questions are recorded as typed.)\n`;
+        
+        langData.theory.forEach(t => {
+            fileContent += `\n--- Question ${t.id} ---\n`;
+            fileContent += (currentLang === LANG.EN ? `Question Instruction: ${t.text}\n` : `ප්‍රශ්න උපදෙස්: ${t.text}\n`);
+            
+            t.sub.forEach((subText, index) => {
+                const subId = t.id + '_' + (index + 1);
+                const textarea = document.querySelector(`#${subId} textarea`);
+                const answer = textarea ? textarea.value.trim() : '';
+
+                fileContent += `\n${subText}:\n`;
+                fileContent += `\tAnswer:\n`;
+                fileContent += (answer ? answer.split('\n').map(line => `\t> ${line}`).join('\n') : '\t> (No Answer Provided)');
+                fileContent += '\n';
+            });
+        });
+
+        // 3. Trigger Download
+        const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+        const cleanName = studentName.replace(/[^a-zA-Z0-9]/g, '_').substring(0, 20);
+        const fileName = `GIT_New_Answers_${cleanName}_${new Date().toISOString().slice(0, 10).replace(/-/g, '')}.txt`;
+        
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+        renderContent();
+        setInterval(updateDateTime, 1000); 
+    });
+
+</script>
+
+</body>
+</html>
